@@ -1,0 +1,349 @@
+ body,
+ html {
+     margin: 0;
+     padding: 0;
+     height: 100%;
+     font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+     background-color: #f8f9fa;
+     overflow: hidden;
+ }
+
+ /* Layout: 3 Columns */
+ .app-wrapper {
+     display: flex;
+     height: 100vh;
+ }
+
+ /* Left Sidebar - Stories */
+ .stories-sidebar {
+     width: 90px;
+     background: white;
+     border-right: 1px solid #dee2e6;
+     padding: 20px 0;
+     overflow-y: auto;
+     position: fixed;
+     height: 100%;
+     z-index: 1000;
+     box-shadow: 2px 0 10px rgba(0, 0, 0, 0.05);
+ }
+
+ .story-item {
+     text-align: center;
+     margin-bottom: 24px;
+     cursor: pointer;
+     transition: transform 0.2s;
+ }
+
+ .story-item:hover {
+     transform: scale(1.08);
+ }
+
+ .story-avatar {
+     width: 56px;
+     height: 56px;
+     border-radius: 50%;
+     margin: 0 auto 6px;
+     position: relative;
+     background: white;
+ }
+
+ .story-avatar img {
+     width: 100%;
+     height: 100%;
+     border-radius: 50%;
+     object-fit: cover;
+     border: 3px solid white;
+ }
+
+ /* Unseen Story Ring */
+ .ring-unseen {
+     background: linear-gradient(45deg, #f97316, #ef4444, #ec4899);
+     padding: 3px;
+     border-radius: 50%;
+ }
+
+ /* Seen Story Ring */
+ .ring-seen {
+     border: 2px solid #adb5bd;
+     padding: 2px;
+     border-radius: 50%;
+ }
+
+ .add-story-btn {
+     width: 56px;
+     height: 56px;
+     background: #0d6efd;
+     color: white;
+     border-radius: 50%;
+     display: flex;
+     align-items: center;
+     justify-content: center;
+     margin: 0 auto 6px;
+     font-size: 24px;
+ }
+
+ .story-name {
+     font-size: 11px;
+     color: #495057;
+     max-width: 70px;
+     margin: 0 auto;
+     white-space: nowrap;
+     overflow: hidden;
+     text-overflow: ellipsis;
+ }
+
+ .story-name.seen {
+     color: #6c757d;
+ }
+
+ .story-name.unseen {
+     font-weight: 600;
+     color: #212529;
+ }
+
+ /* Main Content */
+ .main-content {
+     flex: 1;
+     margin-left: 90px;
+     margin-right: 100px;
+     /* space for right corner buttons */
+     overflow-y: auto;
+
+ }
+
+ /* CHAT */
+ .chat-container {
+     display: none;
+     height: 100vh;
+     max-width: 1364px;
+     margin: 0 auto;
+     background: white;
+     border-radius: 16px;
+     box-shadow: 0 4px 18px rgba(0, 0, 0, 0.08);
+     overflow: hidden;
+ }
+
+ .chat-list {
+     width: 300px;
+     border-right: 1px solid #eee;
+     padding: 10px 0;
+     overflow-y: auto;
+ }
+
+ .list-item {
+     display: flex;
+     align-items: center;
+     padding: 12px 15px;
+     cursor: pointer;
+     transition: background-color 0.2s;
+     gap: 10px;
+ }
+
+ .list-item.active-chat {
+     border-left: 3px solid #2dd4bf;
+     background-color: #f0faff;
+ }
+
+ .list-avatar img {
+     width: 45px;
+     height: 45px;
+     border-radius: 50%;
+     object-fit: cover;
+ }
+
+ .list-info strong {
+     font-size: 14px;
+     display: block;
+ }
+
+ .list-info small {
+     font-size: 12px;
+     color: #6c757d;
+     white-space: nowrap;
+     overflow: hidden;
+     text-overflow: ellipsis;
+ }
+
+ .unread-dot {
+     width: 8px;
+     height: 8px;
+     background: #2dd4bf;
+     border-radius: 50%;
+     margin-left: auto;
+ }
+
+ .unread-dot.hidden {
+     visibility: hidden;
+ }
+
+ .conversation-header {
+     padding: 15px 20px;
+     border-bottom: 1px solid #eee;
+     display: flex;
+     align-items: center;
+     gap: 10px;
+ }
+
+ .conversation-header img {
+     width: 40px;
+     height: 40px;
+     border-radius: 50%;
+ }
+
+ .messages-area {
+     flex-grow: 1;
+     padding: 20px;
+     overflow-y: auto;
+     background: #fff;
+ }
+
+ .message {
+     display: flex;
+     margin-bottom: 15px;
+ }
+
+ .message.me {
+     justify-content: flex-end;
+ }
+
+ .message.other {
+     justify-content: flex-start;
+ }
+
+ .message-bubble {
+     padding: 10px 15px;
+     border-radius: 18px;
+     line-height: 1.4;
+     max-width: 70%;
+ }
+
+ .message.other .message-bubble {
+     background: #e5f5f9;
+     color: #333;
+     border-bottom-left-radius: 2px;
+ }
+
+ .message.me .message-bubble {
+     background: #2dd4bf;
+     color: white;
+     border-bottom-right-radius: 2px;
+ }
+
+ .chat-input-bar {
+     padding: 15px 20px;
+     border-top: 1px solid #eee;
+     display: flex;
+     align-items: center;
+ }
+
+ .chat-input-bar input {
+     flex: 1;
+     border: 1px solid #ddd;
+     border-radius: 25px;
+     padding: 10px 15px;
+     margin-right: 10px;
+ }
+
+ .chat-input-bar button {
+     background: #2dd4bf;
+     color: white;
+     border: none;
+     border-radius: 50%;
+     width: 40px;
+     height: 40px;
+     font-size: 18px;
+ }
+
+
+ /* Right Corner Buttons */
+ .corner-buttons {
+     position: fixed;
+     right: 20px;
+     top: 20px;
+     display: flex;
+     flex-direction: column;
+     gap: 15px;
+     z-index: 2000;
+ }
+
+ .corner-btn {
+     width: 55px;
+     height: 55px;
+     border-radius: 50%;
+     background: white;
+     display: flex;
+     align-items: center;
+     justify-content: center;
+     font-size: 22px;
+     color: #6c757d;
+     border: 1px solid #ddd;
+     cursor: pointer;
+     transition: all 0.25s ease;
+ }
+
+ .corner-btn:hover {
+     transform: scale(1.12);
+     box-shadow: 0px 4px 12px rgba(0, 0, 0, 0.15);
+ }
+
+ .corner-btn.chat:hover {
+     background: #dbeafe;
+     color: #2563eb;
+ }
+
+ .corner-btn.matches:hover {
+     background: #fce7f3;
+     color: #db2777;
+ }
+
+ .corner-btn.notify:hover {
+     background: #fef3c7;
+     color: #d97706;
+ }
+
+ .corner-btn.profile:hover {
+     background: #d1fae5;
+     color: #059669;
+ }
+
+ .logo {
+     border: 2px solid #eee;
+     background: white;
+ }
+
+ .flying-bird {
+     position: fixed;
+     width: 55px;
+     height: 55px;
+     z-index: 9999;
+     animation: flyAcross 12s linear infinite;
+     opacity: 0.9;
+ }
+
+ #bird1 {
+     top: 120px;
+     left: -80px;
+     animation-delay: 0s;
+ }
+
+ #bird2 {
+     top: 260px;
+     left: -120px;
+     animation-delay: 4s;
+ }
+
+ @keyframes flyAcross {
+     0% {
+         transform: translateX(0) translateY(0) scale(1);
+         opacity: 1;
+     }
+
+     50% {
+         transform: translateX(60vw) translateY(-40px) scale(1.1);
+     }
+
+     100% {
+         transform: translateX(100vw) translateY(0) scale(1);
+         opacity: 0.6;
+     }
+ }
